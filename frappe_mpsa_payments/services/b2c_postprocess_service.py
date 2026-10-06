@@ -23,7 +23,19 @@ def handle_successful_payment(disbursement_name: str, reference_name: str) -> No
     """
     ref = frappe.get_doc("B2C Payment Disbursement Reference", reference_name)
 
-    b2c_req = frappe.get_doc(B2C_REQUEST_DOCTYPE, ref.b2c_disbursement_request)
+    # create_b2c_request() writes this back-link only after submit() returns, so
+    # it is missing on rows whose request was created before that line existed
+    # or whose submit raised. Fall back to the request that points at this row.
+    request_name = ref.b2c_disbursement_request or frappe.db.get_value(
+        B2C_REQUEST_DOCTYPE, {"b2c_payment_disbursement_reference": ref.name}, "name"
+    )
+    if not request_name:
+        frappe.log_error(
+            f"No B2C Request found for reference {ref.name}", "B2C Postprocess"
+        )
+        return
+
+    b2c_req = frappe.get_doc(B2C_REQUEST_DOCTYPE, request_name)
     b2c_disb = frappe.get_doc(ref.parenttype, disbursement_name)
 
     if b2c_req.mpesa_settings:
