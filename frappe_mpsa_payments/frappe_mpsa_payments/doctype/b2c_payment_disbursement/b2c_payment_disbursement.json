@@ -208,6 +208,14 @@
  "is_submittable": 1,
  "links": [
   {
+   "group": "Source Document",
+   "is_child_table": 1,
+   "link_doctype": "Expense Claim",
+   "link_fieldname": "reference_name",
+   "parent_doctype": "Expense Claim",
+   "table_fieldname": "references"
+  },
+  {
    "group": "B2C Requests",
    "link_doctype": "B2C Disbursement Request",
    "link_fieldname": "b2c_payment_disbursement"
