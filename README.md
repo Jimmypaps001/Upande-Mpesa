@@ -1,4 +1,11 @@
-## 📲 Frappe Mpesa Payments
+## 📲 Upande Mpesa
+
+> **Upande Mpesa** is a fork of [navariltd/frappe-mpsa-payments](https://github.com/navariltd/frappe-mpsa-payments),
+> maintained by Upande Ltd. The upstream project is by Navari Limited and the code remains under the
+> GNU AGPL v3 (see `license.txt`). The internal app name is unchanged (`frappe_mpsa_payments`), so an
+> existing site keeps all of its M-Pesa data when it switches to this fork.
+>
+> Changes held here that are not yet upstream are listed in `FORK.md`.
 
 Frappe Mpesa Payments is a custom [Frappe](https://frappe.io/framework) application that integrates with [Safaricom's Daraja API](https://developer.safaricom.co.ke/). It is built to extend [ERPNext](https://frappe.io/erpnext) enabling seamless mobile money payments from customers, and payment disbursements to suppliers and employees. Hence it implements the following APIs: Mpesa Express (STK Push), C2B (Customer to Business), B2C (Business to Customer) and Transaction Status (Query status of payment).
 

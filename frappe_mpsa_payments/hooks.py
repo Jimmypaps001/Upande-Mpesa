@@ -1,7 +1,7 @@
 app_name = "frappe_mpsa_payments"
-app_title = "Frappe Mpesa Payments"
-app_publisher = "Navari Limited"
-app_description = "Frappe Mpesa Payments"
+app_title = "Upande Mpesa"
+app_publisher = "Upande Ltd"
+app_description = "Safaricom Daraja (M-Pesa Express, C2B, B2C) for ERPNext"
 app_email = "support@navari.co.ke"
 app_license = "agpl-3.0"
 # required_apps = ["erpnext", "hrms", "lending"]
